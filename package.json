@@ -1,0 +1,50 @@
+{
+  "name": "fastify-proxmint",
+  "version": "0.1.0",
+  "description": "Fastify plugin that reads web pages through residential, datacenter or mobile proxies in any country.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "homepage": "https://proxmint.com/docs/fastify",
+  "bugs": "https://github.com/proxmint/fastify-proxmint/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/proxmint/fastify-proxmint.git"
+  },
+  "keywords": [
+    "fastify",
+    "fastify-plugin",
+    "proxy",
+    "residential-proxy",
+    "mobile-proxy",
+    "web-scraping",
+    "proxmint"
+  ],
+  "devDependencies": {
+    "fastify": "^5.12.10",
+    "typescript": "^5.9.0",
+    "@types/node": "^24.0.0"
+  },
+  "scripts": {
+    "test": "node --test && tsc --noEmit --strict --skipLibCheck --module nodenext --target es2022 --lib es2022,dom,dom.iterable types.check.ts"
+  },
+  "dependencies": {
+    "fastify-plugin": "^6.0.1"
+  }
+}
