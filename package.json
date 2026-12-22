@@ -1,6 +1,6 @@
 {
   "name": "fastify-proxmint",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fastify plugin that reads web pages through residential, datacenter or mobile proxies in any country.",
   "type": "module",
   "main": "./index.js",

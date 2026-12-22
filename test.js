@@ -74,3 +74,21 @@ test("a refused key and a tool error become error responses", async () => {
 test("an unknown product stops the server at startup", async () => {
   await assert.rejects(get({ apiKey: "k", product: "isp" }), /product must be one of/);
 });
+
+const RUN = async (apiKey) => (await get({ apiKey })).body;
+
+test("a malformed key is refused without being shown, and a trailing newline is fine", async () => {
+  answer(200, rpc({ ok: true }));
+  const bad = await RUN("pmk_secret\nOTHER=1");
+  assert.match(bad, /holds a space or line break/);
+  assert.doesNotMatch(bad, /pmk_secret/);
+  assert.equal(calls.length, 0);
+  await RUN("pmk_ok\n");
+  assert.equal(calls.length, 1);
+  assert.ok(calls[0].init.signal instanceof AbortSignal);
+});
+
+test("an answer that is not JSON says so", async () => {
+  globalThis.fetch = async () => new Response("<html>", { status: 200 });
+  assert.match(await RUN("k"), /not JSON/);
+});
